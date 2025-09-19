@@ -1,7 +1,9 @@
 import json, time
 from pathlib import Path
+import os
 
-LOG = Path("/opt/genai-agent/logs/audit.jsonl")
+# Use local logs directory instead of /opt/genai-agent/logs
+LOG = Path(os.path.join(os.path.dirname(os.path.dirname(__file__)), "logs", "audit.jsonl"))
 LOG.parent.mkdir(parents=True, exist_ok=True)
 
 def audit_log(**kwargs):

@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
+import os
 
-STATE_DIR = Path("/opt/genai-agent/logs")
+# Use local logs directory instead of /opt/genai-agent/logs
+STATE_DIR = Path(os.path.join(os.path.dirname(os.path.dirname(__file__)), "logs"))
 STATE_DIR.mkdir(parents=True, exist_ok=True)
 
 def pending_file(user: str):

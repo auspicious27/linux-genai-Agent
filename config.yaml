@@ -8,4 +8,4 @@ agent:
   port: 8001
   auto_apply: false
 
-audit_log: "/opt/genai-agent/logs/audit.jsonl"
+audit_log: "./logs/audit.jsonl"

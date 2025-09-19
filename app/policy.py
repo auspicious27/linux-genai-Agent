@@ -1,7 +1,9 @@
 import yaml
+import os
 
 def load_policy():
-    with open("/opt/genai-agent/policy.yaml") as f:
+    policy_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "policy.yaml")
+    with open(policy_path) as f:
         return yaml.safe_load(f)
 
 POL = load_policy()

@@ -3,7 +3,9 @@ from pydantic import BaseModel
 import yaml
 from app.agent_core import plan_actions, apply_actions
 
-with open("/opt/genai-agent/config.yaml") as f:
+import os
+config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "config.yaml")
+with open(config_path) as f:
     CFG = yaml.safe_load(f)
 
 app = FastAPI(title="GenAI Linux Agent")
